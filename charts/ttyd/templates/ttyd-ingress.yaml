@@ -4,8 +4,8 @@ metadata:
   name: "{{ include "ttyd.fullname" . }}"
   namespace: "{{ .Release.Namespace }}"
   annotations:
-    nginx.org/websocket-services: "{{ include "ttyd.frontend" (dict "root" $ "name" "ttyd") }}"
-    nginx.org/ssl-services: "{{ include "ttyd.frontend" (dict "root" $ "name" "sunshine") }}"
+    #nginx.org/websocket-services: "{{ include "ttyd.frontend" (dict "root" $ "name" "ttyd") }}"
+    #nginx.org/ssl-services: "{{ include "ttyd.frontend" (dict "root" $ "name" "sunshine") }}"
     nginx.org/server-snippets: |
       ssl_verify_client on;
       ssl_client_certificate /etc/nginx/secrets/{{ .Release.Namespace }}-{{ .Values.ingress.mtlsCaName }};
